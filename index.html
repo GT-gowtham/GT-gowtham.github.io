@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gowtham S — Full Stack Developer</title>
+<meta name="description" content="Gowtham S — Full Stack Developer from Thoothukudi, India. React, React Native, Angular, Laravel and MySQL, plus my own Windows and Android audio apps.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#07080c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+<style>
+/* hero: interactive terminal + profile card */
+.hx{position:relative;min-height:100svh;max-width:calc(var(--max) + 2*var(--pad));margin:auto;padding:110px var(--pad) 60px;display:flex;align-items:center}
+.hx-grid{width:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:clamp(24px,3.4vw,64px);align-items:center}
+.hi{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font:500 14px Inter;color:var(--chip-ink);margin-bottom:20px}
+.hi .badge{padding:3px 9px}
+.hx-h{font-size:clamp(32px,4vw,76px);font-weight:700;letter-spacing:-.035em;line-height:1.02;margin-bottom:clamp(20px,3vh,32px);max-width:20ch}
+.term{position:relative;background:#0b0e14;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.9);font:clamp(12.5px,.9vw,15.5px)/1.75 "JetBrains Mono",monospace;color:#d6deeb;cursor:text}
+.term::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);z-index:1}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#11151d;border-bottom:1px solid rgba(255,255,255,.07)}
+.tbar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{flex:1;text-align:center;color:#7d8590;font-size:12.5px;margin-right:52px}
+.tbody{padding:18px 20px 16px;height:clamp(300px,44vh,460px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#30363d transparent}
+.tl-ln{white-space:pre-wrap;word-break:break-word;animation:lin .35s var(--ease)}
+@keyframes lin{from{opacity:0;translate:0 6px}}
+.ps{color:#7ee787}.ps b{color:#79c0ff;font-weight:600}.cm{color:#fff}.o{color:#a5b3c4}.o a{color:#79c0ff;text-decoration:none;border-bottom:1px dashed rgba(121,192,255,.5)}.o a:hover{color:#fff}
+.k{color:#ff7b72}.y{color:#ffa657}.v{color:#d2a8ff}.gr{color:#7ee787}.mu{color:#6e7681}
+.tp{display:inline-block;padding:0 9px;border-radius:6px;margin:3px 6px 3px 0;background:rgba(121,192,255,.1);border:1px solid rgba(121,192,255,.22);color:#9ecbff;opacity:0;animation:pop .4s var(--ease) forwards}
+@keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.tcur{display:inline-block;width:.6em;height:1.15em;background:#7ee787;vertical-align:-.22em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tin{display:none;gap:10px;align-items:center;margin:0}
+.tin.on{display:flex}
+.tin input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;caret-color:#7ee787;padding:0}
+.sugg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font:500 13px "JetBrains Mono";color:var(--mute)}
+.sugg button{font:600 13px "JetBrains Mono";padding:6px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--line2);color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s,translate .25s var(--ease)}
+.sugg button:hover{background:var(--glass2);border-color:var(--c1);translate:0 -2px}
+
+.pcard{padding:clamp(16px,1.6vw,24px);display:flex;flex-direction:column;gap:14px}
+.ph{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3b4a85,#161b2e 72%);isolation:isolate}
+.ph::before{content:"";position:absolute;inset:-30%;background:conic-gradient(#1c3d7a,#4b2366,#b3462f 40%,#0f4b52,#1c3d7a);filter:blur(36px);opacity:.55;z-index:-1;animation:spin 16s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:scale .8s var(--ease)}
+.pcard:hover .ph img{scale:1.05}
+.ph .st{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(10,12,18,.72);backdrop-filter:blur(10px);color:#fff;font:600 12.5px Inter;border:1px solid rgba(255,255,255,.14)}
+.live{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 #34d399;animation:ping 2s infinite;flex:none}
+.pnm{font:700 clamp(24px,1.9vw,32px)/1.1 "Bricolage Grotesque";letter-spacing:-.02em}
+.prl{color:var(--c1);font:600 14px "JetBrains Mono";margin-top:2px}
+.pi{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--mute);font-size:14px}
+.pi li{display:flex;align-items:center;gap:10px}
+.pi svg{width:16px;height:16px;flex:none;color:var(--ink);opacity:.7}
+.pi b{color:var(--ink);font-weight:600}
+.pbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbtn .btn{min-height:46px;padding:0 14px;justify-content:center;font-size:14px}
+@media(max-width:1000px){.hx-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+@media(max-width:860px){.hx{padding-top:96px;min-height:0}.hx-grid{grid-template-columns:1fr;gap:28px}.pcard{order:-1;display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;row-gap:12px;align-items:center}.ph{grid-row:span 2;border-radius:18px}.pi,.pbtn{grid-column:1/-1}.ph .st{display:none}.tbody{height:340px}}
+@media(max-width:480px){.pcard{grid-template-columns:88px minmax(0,1fr)}.tbody{padding:14px;height:320px}.tbar span{margin-right:0;font-size:11.5px}.hi{font-size:12.5px}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 var(--pad);max-width:calc(var(--max) + 2*var(--pad));margin:clamp(24px,4vw,60px) auto 0}
+.stat{padding:clamp(18px,1.8vw,26px);display:flex;flex-direction:column;gap:6px;min-height:200px}
+.st-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto;padding-bottom:18px}
+.st-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--glass2);border:1px solid var(--line);color:var(--c1)}
+.st-ic svg{width:20px;height:20px}
+.stat:nth-child(2) .st-ic{color:var(--c2)}.stat:nth-child(3) .st-ic{color:var(--ok)}.stat:nth-child(4) .st-ic{color:var(--c3)}
+.st-tag{font:600 11.5px "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.st-num{display:flex;align-items:baseline;gap:2px;font:800 clamp(44px,4.6vw,80px)/1 "Bricolage Grotesque";letter-spacing:-.045em}
+.st-num .v{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.st-num em{font-style:normal;font-size:.55em;color:var(--c3);font-weight:700}
+.st-lbl{color:var(--mute);font-size:15px;line-height:1.4}
+.st-bar{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:14px;overflow:hidden}
+.st-bar::after{content:"";display:block;height:100%;width:0;border-radius:inherit;background:var(--grad);transition:width 1.6s var(--ease) .3s}
+.stat.on .st-bar::after{width:calc(var(--p)*100%)}
+.stat:hover .st-ic{border-color:currentColor}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.stats{gap:10px}.stat{min-height:0;padding:16px}.st-top{padding-bottom:12px}.st-ic{width:36px;height:36px}.st-tag{display:none}.st-lbl{font-size:13.5px}}
+.mqs{margin-top:clamp(60px,8vw,110px);rotate:-2deg;scale:1.04}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,90px);align-items:start}
+.say{font:600 clamp(26px,3.2vw,44px)/1.2 "Bricolage Grotesque";letter-spacing:-.02em}
+.say span{color:var(--dim);transition:color .4s}
+.say span.lit{color:var(--ink)}.say span.hl.lit{color:var(--c1)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px}
+.fact{padding:18px 20px}.fact small{display:block;color:var(--mute);font-size:13px;font-family:"JetBrains Mono"}.fact strong{font:600 17px "Bricolage Grotesque"}
+.about p{color:var(--mute);margin:0 0 16px;font-size:17px}.about p b{color:var(--ink);font-weight:600}
+@media(max-width:860px){.about{grid-template-columns:1fr}}@media(max-width:440px){.facts{grid-template-columns:1fr}}
+
+/* skills bento */
+.sk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.sg{padding:26px;grid-column:span 2}
+.sg:nth-child(1),.sg:nth-child(2){grid-column:span 3}
+.sg h3{font-size:22px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.sg h3 small{font:500 12px "JetBrains Mono";color:var(--mute)}
+.sg .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:var(--glass2);border:1px solid var(--line);font:700 18px "JetBrains Mono";color:var(--c1)}
+.sg .tags span{opacity:0;translate:0 10px;transition:opacity .5s var(--ease),translate .5s var(--ease),border-color .3s,color .3s}
+.sg.on .tags span{opacity:1;translate:0 0}
+.sg .tags span:hover{border-color:var(--c1);color:var(--ink)}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.sg,.sg:nth-child(1),.sg:nth-child(2){grid-column:span 1}}
+@media(max-width:600px){.sk{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{position:relative;margin-top:56px;padding-left:56px}
+.tl::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line)}
+#tlfill{position:absolute;left:15px;top:8px;width:2px;height:0;background:linear-gradient(var(--c1),var(--c2),var(--c3))}
+#tlfill::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--c3);box-shadow:0 0 0 6px rgba(255,122,89,.18),0 0 24px var(--c3)}
+.job{position:relative;margin-bottom:22px;padding:26px 28px}
+.job::before{content:"";position:absolute;left:-49px;top:34px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--c2)}
+.job .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.job h3{font-size:clamp(22px,2.4vw,28px)}
+.when{font:600 13px "JetBrains Mono";color:var(--c3)}
+.org{color:var(--c1);margin:4px 0 12px;font-weight:500}
+.job ul{margin:0;padding-left:20px;color:var(--mute)}.job li{margin:6px 0}
+@media(max-width:600px){.tl{padding-left:34px}.tl::before,#tlfill{left:7px}.job{padding:20px 18px}.job::before{left:-35px;top:28px;width:14px;height:14px}}
+
+/* projects */
+.pj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:56px}
+.card{padding:clamp(24px,3vw,38px)}
+.card.big{grid-column:1/-1}
+.card .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.card h3{font-size:clamp(26px,3.2vw,40px);margin-bottom:10px}
+.card p{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.card ul{margin:0 0 20px;padding-left:20px;color:var(--mute)}.card li{margin:5px 0}
+.card .num{position:absolute;right:24px;bottom:-30px;font:800 160px/1 "Bricolage Grotesque";color:var(--glass);pointer-events:none}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 6px}
+.sub{display:block;text-decoration:none;padding:16px;border-radius:16px;background:var(--glass);border:1px solid var(--line);transition:translate .35s var(--ease),border-color .3s,background .3s}
+.sub:hover{translate:0 -5px;border-color:rgba(94,231,255,.5);background:rgba(94,231,255,.05)}
+.sub b{display:block;font:600 16px "Bricolage Grotesque"}.sub small{display:block;color:var(--mute);font-size:13.5px;line-height:1.45;margin:4px 0 10px}.sub code{font:500 12px "JetBrains Mono";color:var(--c1)}
+.go{display:inline-flex;align-items:center;gap:8px;font:600 15px Inter;color:var(--c1);text-decoration:none}
+.go span{transition:transform .3s var(--ease)}.go:hover span{transform:translate(3px,-3px)}
+@media(max-width:900px){.subs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.pj,.subs{grid-template-columns:1fr}.card .num{font-size:100px}}
+
+/* own builds teaser */
+.ob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
+.obc{text-decoration:none;padding:clamp(20px,2.4vw,36px);min-height:330px;display:flex;flex-direction:column}
+.obc h3{font-size:clamp(28px,3vw,38px);margin:20px 0 8px}
+.obc p{color:var(--mute);margin:0 0 22px}
+.obc .go{margin-top:auto}
+.viz{height:clamp(96px,9vw,160px);border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:5px}
+.viz.eq i{width:9px;border-radius:5px;background:linear-gradient(var(--c1),#2f7bf5);height:30%;animation:eq 1.2s ease-in-out infinite alternate}
+@keyframes eq{to{height:85%}}
+.viz.wave svg{width:100%;height:100%}
+.obhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.allb{display:flex;justify-content:center;margin-top:36px}
+@media(max-width:760px){.ob{grid-template-columns:1fr}}
+
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.ac{padding:26px}.ac .n{font:800 15px "JetBrains Mono";color:var(--c3)}
+.ac b{display:block;font:700 21px "Bricolage Grotesque";margin:16px 0 8px}.ac span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.ach{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.ach{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(40px,9vw,170px);letter-spacing:-.045em;line-height:.92}
+.contact .lead{margin:26px auto 40px}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1200px;margin:auto;text-align:left}
+.ci{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ci small{display:block;color:var(--mute);font-size:13px}.ci strong{font:600 15px "JetBrains Mono";overflow-wrap:anywhere}
+.ci button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--glass2);color:var(--ink);font:600 13px Inter;cursor:pointer;transition:background .3s}
+.ci button:hover{background:var(--line2)}
+@media(max-width:860px){.cl{grid-template-columns:1fr}}
+
+/* light theme for this page */
+[data-theme=light] .term{box-shadow:0 40px 80px -40px rgba(30,40,80,.5)}
+[data-theme=light] .ph{background:radial-gradient(circle at 50% 35%,#dfe6ff,#c9cff0 72%)}
+[data-theme=light] .ph::before{background:conic-gradient(#b9d7ff,#d9ccff,#ffd0bd 40%,#c8f1e6,#b9d7ff);opacity:.8}
+[data-theme=light] .viz{background:rgba(20,24,40,.05)}
+[data-theme=light] #tlfill::after{box-shadow:0 0 0 6px rgba(232,86,47,.15)}
+</style>
+</head>
+<body>
+<div class="loader" aria-hidden="true"><b>gowtham<em>.</em>dev</b><span>000%</span><i></i></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+<i id="prog"></i>
+
+<nav><a class="logo" href="#top" aria-label="Gowtham S, home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ee7ff"/><stop offset=".5" stop-color="#8b7bff"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lgm)"/><g fill="none" stroke="#0a0b10" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M31.2 24.3A12 12 0 1 0 34 32H25"/><path pathLength="1" d="M39 20H55M47 20V44"/></g></svg><span>gowtham<b>.</b>dev</span></a>
+<div class="links"><span class="pill"></span><a href="#about">About</a><a href="#skills" class="x">Skills</a><a href="#work" class="x">Experience</a><a href="#projects">Projects</a><a href="builds.html" class="new">Own builds</a></div>
+<div class="hire"><button class="navcta" aria-expanded="false" aria-haspopup="true">Hire me <span class="cv">▾</span></button>
+<div class="hmenu" role="menu">
+<a href="assets/Gowtham_S_Resume.pdf" download="Gowtham_S_Resume.pdf" role="menuitem"><i>↓</i><span><b>Download resume</b><small>PDF · 2 pages</small></span></a>
+<hr>
+<a href="mailto:gtgowtham6@gmail.com" role="menuitem"><i>@</i><span><b>Email me</b><small>gtgowtham6@gmail.com</small></span></a>
+<a href="https://wa.me/917010862685" target="_blank" rel="noopener" role="menuitem"><i>✆</i><span><b>WhatsApp</b><small>+91 70108 62685</small></span></a>
+<a href="#contact" role="menuitem"><i>→</i><span><b>All contact details</b><small>Jump to contact</small></span></a>
+</div></div></nav>
+
+<header id="top" class="hx">
+<div class="hx-grid">
+<div class="hx-left">
+  <div class="hi rv"><span class="badge ok">Available</span>Open to full stack roles · Web &amp; Mobile</div>
+  <h1 class="hx-h split">Hi, I'm Gowtham. I build <span class="gt">web, mobile &amp; desktop</span> apps.</h1>
+  <div class="term rv" id="term">
+    <div class="tbar"><i></i><i></i><i></i><span>gowtham@dev: ~</span></div>
+    <div class="tbody" id="tbody" aria-live="polite"><form class="tin" id="tin"><span class="ps">➜ <b>~</b></span><input id="tinput" autocomplete="off" spellcheck="false" aria-label="Type a command, for example help"></form></div>
+  </div>
+  <div class="sugg rv">Try: <button data-cmd="help">help</button><button data-cmd="projects">projects</button><button data-cmd="builds">builds</button><button data-cmd="resume">resume</button><button data-cmd="contact">contact</button></div>
+</div>
+<aside class="pcard g rv-s" data-tilt="4">
+  <div class="ph"><img src="me-face.webp" alt="Portrait of Gowtham S" width="440" height="440"><span class="st"><span class="live"></span>Open to work</span></div>
+  <div><div class="pnm">Gowtham S</div><div class="prl">Full Stack Developer</div></div>
+  <ul class="pi">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Thoothukudi, India</b> · <span id="clock">--:--</span> IST</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg><span>Senior Full Stack Dev, <b>Eson Infotech</b></span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>2.5+ years</b> · 8+ apps shipped</span></li>
+  </ul>
+  <div class="pbtn"><a class="btn p" href="#projects">My work <span class="ar">→</span></a><a class="btn" href="assets/Gowtham_S_Resume.pdf" download="Gowtham_S_Resume.pdf">Resume <span class="ar">↓</span></a></div>
+</aside>
+</div>
+</header>
+
+<section class="stats">
+<div class="stat g rv" style="--p:0.62"><div class="st-top"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="st-tag">Experience</span></div><b class="st-num"><span class="v" data-n="2.5">0</span><em>+</em></b><span class="st-lbl">years building production apps</span><i class="st-bar"></i></div>
+<div class="stat g rv" style="--p:0.8"><div class="st-top"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 4-2 6 2 0 4.7-.5 6-2"/><path d="M9 18l-3-3a14 14 0 0 1 12-12 14 14 0 0 1-9 15z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg></span><span class="st-tag">Shipped</span></div><b class="st-num"><span class="v" data-n="8">0</span><em>+</em></b><span class="st-lbl">apps shipped across web, mobile &amp; desktop</span><i class="st-bar"></i></div>
+<div class="stat g rv" style="--p:0.6"><div class="st-top"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="st-tag">Zini</span></div><b class="st-num"><span class="v" data-n="6">0</span></b><span class="st-lbl">web apps running on one shared API</span><i class="st-bar"></i></div>
+<div class="stat g rv" style="--p:0.3"><div class="st-top"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg></span><span class="st-tag">Impact</span></div><b class="st-num"><span class="v" data-n="30">0</span><em>%</em></b><span class="st-lbl">less manual work for logistics admins</span><i class="st-bar"></i></div>
+</section>
+
+<div class="mqs" aria-hidden="true"><div class="mq"><div class="t" id="mq1"></div></div><div class="mq rev"><div class="t" id="mq2"></div></div></div>
+
+<section id="about" class="band"><div class="wrap about">
+<div><span class="eyebrow rv"><b>01</b> About</span><h2 class="split">I turn ideas into apps people actually use.</h2></div>
+<div>
+<p class="say" id="say">I build <span class="hl">React</span>, <span class="hl">React Native</span> and <span class="hl">Angular</span> front ends on top of <span class="hl">Laravel</span> APIs and well-designed <span class="hl">MySQL</span> databases, and I love turning Figma files into pixel-perfect, animated interfaces.</p>
+<div class="facts">
+<div class="fact g rv"><small>Currently</small><strong>Senior Full Stack Dev, Eson Infotech</strong></div>
+<div class="fact g rv"><small>Based in</small><strong>Thoothukudi, Tamil Nadu</strong></div>
+<div class="fact g rv"><small>Education</small><strong>B.Sc. Computer Science, First Class</strong></div>
+<div class="fact g rv"><small>Languages</small><strong>English · Tamil</strong></div>
+</div>
+<p class="rv" style="margin-top:28px">I've delivered a social-commerce mobile app, a six-app talent-discovery platform, admin dashboards and e-commerce sites, with hands-on work in <b>payment gateways, OTP login, WhatsApp messaging, role-based access</b> and data-rich dashboards. In my own time I build <b>Windows and Android audio apps</b>.</p>
+</div>
+</div></section>
+
+<section id="skills" class="band" style="padding-top:0"><div class="wrap">
+<span class="eyebrow rv"><b>02</b> Skills</span><h2 class="split">The stack I ship with</h2>
+<div class="sk" id="sk"></div></div></section>
+
+<section id="work" class="band" style="padding-top:0"><div class="wrap">
+<span class="eyebrow rv"><b>03</b> Experience</span><h2 class="split">Where I've been building</h2>
+<div class="tl" id="tl"><i id="tlfill"></i></div></div></section>
+
+<section id="projects" class="band" style="padding-top:0"><div class="wrap">
+<span class="eyebrow rv"><b>04</b> Projects</span><h2 class="split">Things I've built and shipped</h2>
+<div class="pj" id="pj"></div></div></section>
+
+<section id="builds" class="band" style="padding-top:0"><div class="wrap">
+<div class="obhead"><div><span class="eyebrow rv"><b>05</b> Own builds</span><h2 class="split">Made on my own, for my own headphones</h2></div></div>
+<div class="ob">
+<a class="obc g rv" href="builds.html#soundshare" data-tilt="5">
+  <div class="viz wave"><svg viewBox="0 0 400 110" preserveAspectRatio="none" id="wv"></svg></div>
+  <h3>SoundShare</h3><p>Play your PC's sound on two Bluetooth headphones at once. A Windows app with per-headphone volume, left/right ears, latency offset and app routing.</p>
+  <div class="tags" style="margin-bottom:22px"><span>Python</span><span>WASAPI</span><span>Windows 10/11</span><span>v1.2.0</span></div>
+  <span class="go">See the app <span>↗</span></span></a>
+<a class="obc g rv" href="builds.html#airwave" data-tilt="5">
+  <div class="viz eq" id="eqv"></div>
+  <h3>Airwave Companion</h3><p>An unofficial Android companion app for the Noise Airwave Max XR: battery, playback, a 6-preset equalizer and a liquid glass design.</p>
+  <div class="tags" style="margin-bottom:22px"><span>Kotlin</span><span>Jetpack Compose</span><span>Android 8+</span><span>v1.4.0</span></div>
+  <span class="go">See the app <span>↗</span></span></a>
+</div>
+<div class="allb rv"><a class="btn p" href="builds.html">Open the Own builds page <span class="ar">→</span></a></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<span class="eyebrow rv"><b>06</b> Wins</span><h2 class="split">Wins along the way</h2>
+<div class="ach">
+<div class="ac g rv"><span class="n">01</span><b>Production at scale</b><span>Delivered multiple apps and admin panels serving thousands of users.</span></div>
+<div class="ac g rv"><span class="n">02</span><b>Shipped platforms</b><span>DealZta, Zini and PrintApp with secure architectures and payment integrations.</span></div>
+<div class="ac g rv"><span class="n">03</span><b>Faster apps</b><span>Optimized database queries and API response times for snappier UIs.</span></div>
+<div class="ac g rv"><span class="n">04</span><b>30% less manual work</b><span>Automated shipment workflows for administrators on a logistics platform.</span></div>
+</div></div></section>
+
+<section id="contact" class="band contact"><div class="wrap">
+<span class="eyebrow rv"><b>07</b> Contact</span>
+<h2 class="split">Let's build something <span class="gt">great</span> together.</h2>
+<p class="lead rv">Open to full stack developer roles at product companies and MNCs. I usually reply within a day.</p>
+<div class="cta rv" style="justify-content:center;margin:-8px 0 40px"><a class="btn p" href="assets/Gowtham_S_Resume.pdf" download="Gowtham_S_Resume.pdf">Download my resume <span class="ar">↓</span></a><a class="btn" href="mailto:gtgowtham6@gmail.com">Email me <span class="ar">→</span></a></div>
+<div class="cl">
+<div class="ci g rv"><div><small>Email</small><strong>gtgowtham6@gmail.com</strong></div><button data-c="gtgowtham6@gmail.com">Copy</button></div>
+<div class="ci g rv"><div><small>Phone / WhatsApp</small><strong>+91 70108 62685</strong></div><button data-c="+917010862685">Copy</button></div>
+<div class="ci g rv"><div><small>GitHub</small><strong>GT-gowtham</strong></div><a class="go" href="https://github.com/GT-gowtham" target="_blank" rel="noopener">Open <span>↗</span></a></div>
+</div></div></section>
+
+<footer><div class="wrap"><span>© 2026 Gowtham S · Thoothukudi, India</span><span><a href="#top">Back to top ↑</a></span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+// hero terminal: types a short intro, then takes commands
+const TB=$("#tbody"),TF=$("#tin"),TI=$("#tinput");
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const pills=a=>a.map((x,i)=>`<span class="tp" style="animation-delay:${i*70}ms">${x}</span>`).join("");
+const link=(h,t,x="")=>`<a href="${h}"${x}>${t}</a>`;
+const OUT={
+ help:()=>`<span class="mu">available commands</span>\n  <span class="y">whoami</span>    who I am\n  <span class="y">skills</span>    my main stack\n  <span class="y">projects</span>  work I've shipped\n  <span class="y">builds</span>    my own apps\n  <span class="y">resume</span>    download my resume\n  <span class="y">contact</span>   email, phone, GitHub\n  <span class="y">theme</span>     switch light / dark\n  <span class="y">clear</span>     clear the screen`,
+ whoami:()=>`<span class="cm">Gowtham S</span> — Full Stack Developer · Thoothukudi, India\n<span class="mu">2.5+ years · Senior Full Stack Dev @ Eson Infotech</span>`,
+ skills:()=>pills(["React","React Native","Angular","TypeScript","Laravel","Django","MySQL","Kotlin","Python"]),
+ projects:()=>`${link("#projects","DealZta/")}  ${link("#projects","Zini/")}  ${link("https://www.theprintapp.com","PrintApp/",' target="_blank" rel="noopener"')}  ${link("#projects","Hi-Fi-Store/")}  ${link("#projects","Logistics/")}`,
+ builds:()=>`${link("builds.html#soundshare","SoundShare/")}         <span class="mu">Windows · two Bluetooth headphones at once</span>\n${link("builds.html#airwave","Airwave-Companion/")}  <span class="mu">Android · EQ & battery for Noise Airwave</span>`,
+ resume:()=>{const a=document.createElement("a");a.href="assets/Gowtham_S_Resume.pdf";a.download="Gowtham_S_Resume.pdf";document.body.append(a);a.click();a.remove();
+   return `<span class="gr">✓</span> downloading ${link("assets/Gowtham_S_Resume.pdf","Gowtham_S_Resume.pdf",' download="Gowtham_S_Resume.pdf"')}`},
+ contact:()=>`email     ${link("mailto:gtgowtham6@gmail.com","gtgowtham6@gmail.com")}\nphone     ${link("https://wa.me/917010862685","+91 70108 62685",' target="_blank" rel="noopener"')}\ngithub    ${link("https://github.com/GT-gowtham","GT-gowtham",' target="_blank" rel="noopener"')}`,
+ status:()=>`<span class="gr">●</span> available for full stack roles <span class="mu">(web & mobile)</span>`,
+ theme:()=>{$(".theme")&&$(".theme").click();return `<span class="gr">✓</span> theme switched`},
+ ls:()=>OUT.projects(),"sudo hire gowtham":()=>`<span class="gr">✓ permission granted.</span> ${link("#contact","opening contact →")}`,
+};
+const add=(html,cls="")=>{const d=document.createElement("div");d.className="tl-ln "+cls;d.innerHTML=html;TB.insertBefore(d,TF);TB.scrollTop=TB.scrollHeight;return d};
+const prompt=c=>`<span class="ps">➜ <b>~</b></span> <span class="cm">${esc(c)}</span>`;
+const run=c=>{c=c.trim();if(!c)return;add(prompt(c));const k=c.toLowerCase();
+ if(k==="clear"){[...TB.querySelectorAll(".tl-ln")].forEach(n=>n.remove());return}
+ const f=OUT[k];add(f?`<div class="o">${f()}</div>`:`<span class="k">command not found:</span> ${esc(c)} <span class="mu">— try </span><span class="y">help</span>`);add("&nbsp;")};
+const script=["whoami","skills","builds","status"];
+let typing=true,skip=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,skip?0:ms));
+(async()=>{await sleep(still?0:900);
+ for(const c of script){if(skip||still){run(c);continue}
+  const ln=add(`<span class="ps">➜ <b>~</b></span> <span class="cm"></span><span class="tcur"></span>`),cm=ln.querySelector(".cm");
+  for(const ch of c){if(skip)break;cm.textContent+=ch;await sleep(55+Math.random()*60)}
+  ln.remove();run(c);await sleep(500)}
+ typing=false;TF.classList.add("on");add(`<span class="mu">type a command, or try</span> <span class="y">help</span>`);
+})();
+const finish=()=>{if(typing)skip=true};
+TF.addEventListener("submit",e=>{e.preventDefault();run(TI.value);TI.value=""});
+$("#term").addEventListener("click",e=>{if(e.target.closest("a"))return;finish();if(!typing)TI.focus({preventScroll:true})});
+document.querySelectorAll(".sugg button").forEach(b=>b.addEventListener("click",async()=>{finish();while(typing)await new Promise(r=>setTimeout(r,30));run(b.dataset.cmd)}));
+
+// live clock in India time
+const ck=$("#clock"),fmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"});
+const tickC=()=>ck.textContent=fmt.format(new Date());tickC();setInterval(tickC,15000);
+
+// marquees
+const m1=["React.js","React Native","Angular","Laravel","Sanctum","Django","MySQL","TypeScript","Tailwind CSS"],m2=["Kotlin","Jetpack Compose","Python","WASAPI","Recharts","GSAP","Cashfree","WhatsApp API","Figma"];
+$("#mq1").innerHTML=[...m1,...m1].map(w=>`<span>${w}</span>`).join("");$("#mq2").innerHTML=[...m2,...m2].map(w=>`<span>${w}</span>`).join("");
+
+// about: words light up as you scroll
+const say=$("#say");
+const wrapWords=node=>[...node.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const s=document.createElement("span");s.textContent=p;f.append(s)});c.replaceWith(f)}else if(c.classList.contains("hl")){}});
+wrapWords(say);const words=[...say.querySelectorAll("span")];
+
+// skills
+const SK=[["Frontend","&lt;/&gt;",["React.js","React Native","Angular","TypeScript","HTML5","CSS3","Tailwind CSS","Bootstrap","Recharts","GSAP"]],["Backend","{ }",["Laravel","Laravel Sanctum","Django","RESTful APIs","Auth & RBAC","Webhooks","Laravel Blade"]],["Languages","λ",["JavaScript (ES6+)","TypeScript","PHP","Python","Kotlin","Core Java","SQL"]],["Database","▤",["MySQL","Schema design","Indexing","Query optimization"]],["Integrations","⇄",["Meta WhatsApp API","Cashfree payments","SMS / email OTP","Push notifications","Third-party APIs"]],["Tools","⚙",["Git","GitHub","Vite","Render","Netlify","VS Code","Android Studio","Figma"]]];
+$("#sk").innerHTML=SK.map(([h,ic,t])=>`<div class="sg g rv"><div class="ico">${ic}</div><h3>${h}<small>${String(t.length).padStart(2,"0")} items</small></h3><div class="tags">${t.map((x,i)=>`<span style="transition-delay:${300+i*45}ms">${x}</span>`).join("")}</div></div>`).join("");
+
+// timeline
+const J=[["Senior Full Stack Developer","Eson Infotech Pvt. Ltd., Chennai","Mar 2025 – Present",["Lead development of web and mobile apps, admin panels and REST API integrations with React Native, React (TypeScript), Angular, Laravel and MySQL.","Built the DealZta social-commerce app end to end: OTP sign-up, business verification, circles, events and Cashfree payments.","Engineered secure session management and fixed race conditions for reliable logins.","Designed scalable database schemas and tuned queries and API responses."]],
+["Software Developer","Hi-Fi IT Park, Thoothukudi","Jun 2024 – Feb 2025",["Developed logistics and e-commerce web apps with React.js, PHP, Django and MySQL.","Designed frontend–backend integrations and role-based REST APIs.","Improved page loads through query optimization."]],
+["Application Support Engineer","Renovision Automation Services Pvt. Ltd.","Mar 2024 – May 2024",["Supported HR applications and resolved user issues.","Monitored production systems to prevent downtime."]]];
+$("#tl").insertAdjacentHTML("beforeend",J.map(([r,o,w,b])=>`<div class="job g rv-l"><div class="h"><h3>${r}</h3><span class="when">${w}</span></div><div class="org">${o}</div><ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join(""));
+
+// projects
+const zini=[["Mission Control Admin","Review applicants & founders, run assessments, track conversion.","ziniadmin.dealzta.com"],["Zini Profiling","Story-driven, interactive scenario-based assessment.","zini.dealzta.com"],["Creators Contest","Video challenge: register, submit, weighted judging.","zinishowcase.dealzta.com"],["Creator Treasure Hunt","Event sign-up with city, Instagram and follower tier.","meetup.dealzta.com"],["Zini Selfie Booth","Clue-based selfie hunt with photo upload and rewards.","ziniselfie.dealzta.com"],["Zini API","Shared Laravel REST API with Sanctum token auth.","ziniapi.dealzta.com"]];
+const st=a=>`<div class="tags">${a.map(x=>`<span>${x}</span>`).join("")}</div>`;
+$("#pj").innerHTML=`
+<article class="card big g rv" data-tilt="3"><span class="num">01</span><div class="top"><span class="badge ok">Oct 2025 – Present · Live</span>${st(["React Native","React + TS","Laravel","MySQL","Cashfree"])}</div>
+<h3>DealZta — Social Commerce App &amp; Admin Panel</h3><p>A hyperlocal platform connecting users with nearby stores, deals, circles and events: a mobile app for users and a web admin panel for operations.</p>
+<ul><li>OTP sign-up via SMS and email, multi-step business verification</li><li>Circles: posts, polls, announcements, comments, join requests, real-time updates</li><li>Events with ticket booking, Cashfree payments with webhook-driven records</li><li>Admin dashboards with Recharts analytics, drag-and-drop verification board, branded PDF invoices</li></ul>
+<a class="go" href="https://dealzta.com" target="_blank" rel="noopener">Visit dealzta.com <span>↗</span></a></article>
+<article class="card big g rv" data-tilt="2"><span class="num">02</span><div class="top"><span class="badge ok">2026 – Present · 6 live apps</span>${st(["React.js","Vite","Laravel","Sanctum","MySQL"])}</div>
+<h3>Zini — Creator &amp; Talent Discovery Platform</h3><p>Six web apps on DealZta subdomains to discover, assess and recruit student creators and founders, all running on one shared Laravel API.</p>
+<div class="subs">${zini.map(([n,d,u])=>`<a class="sub" href="https://${u}" target="_blank" rel="noopener"><b>${n}</b><small>${d}</small><code>${u} ↗</code></a>`).join("")}</div></article>
+<article class="card g rv" data-tilt><span class="num">03</span><div class="top"><span class="badge">Mar – Oct 2025</span></div><h3>PrintApp — E-Commerce &amp; Admin</h3><p>Online print business platform for products, orders and marketing.</p>
+<ul><li>Order management and product configuration</li><li>Coupons and marketing campaigns</li><li>Admin dashboard for products, orders, reports and notifications</li></ul>${st(["Angular","Laravel","MySQL","REST APIs"])}<a class="go" style="margin-top:18px" href="https://www.theprintapp.com" target="_blank" rel="noopener">Visit theprintapp.com <span>↗</span></a></article>
+<article class="card g rv" data-tilt><span class="num">04</span><div class="top"><span class="badge">Hi-Fi IT Park</span></div><h3>Hi-Fi Store — E-Commerce</h3><p>A full-featured online store with a smooth shopping experience.</p>
+<ul><li>Search with category, price and rating filters, recommendations</li><li>Wishlist, cart, secure checkout, order tracking</li><li>Admin dashboard for inventory and sales reports</li></ul>${st(["React.js","Django","MySQL"])}</article>
+<article class="card big g rv" data-tilt="3"><span class="num">05</span><div class="top"><span class="badge">Hi-Fi IT Park · −30% manual work</span>${st(["React.js","PHP","MySQL"])}</div><h3>Logistics Management System</h3><p style="margin:0">Shipment tracking with role-based access (admin full control, employees view-only), search and filters by ID, status or date, live USD currency conversion, and delay notifications.</p></article>`;
+
+// own-builds teaser visuals
+$("#eqv").innerHTML=Array.from({length:18},(_,i)=>`<i style="animation-delay:${-(i*0.17)%1.2}s;animation-duration:${0.8+(i*37%5)/10}s"></i>`).join("");
+const wv=$("#wv");
+const wave=t=>{let p="";for(let k=0;k<3;k++){let d="M0 55";for(let x=0;x<=400;x+=8){const y=55+Math.sin(x*.03+t*.002*(k+1)+k)*(16+k*7)*Math.sin(x/400*Math.PI);d+=` L${x} ${y.toFixed(1)}`}
+ p+=`<path d="${d}" fill="none" stroke="${["#5ee7ff","#8b7bff","#ff7a59"][k]}" stroke-width="2" opacity="${.9-k*.25}"/>`}wv.innerHTML=p;if(!still)requestAnimationFrame(wave)};requestAnimationFrame(wave);
+
+window.siteReveal&&window.siteReveal();
+
+// scroll-linked bits
+const onScroll=()=>{const tl=$("#tl"),r=tl.getBoundingClientRect(),f=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));$("#tlfill").style.height=f*(r.height-16)+"px";
+ const sr=say.getBoundingClientRect(),k=Math.max(0,Math.min(1,(innerHeight*.85-sr.top)/(sr.height+innerHeight*.35)));const n=Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle("lit",still||i<n))};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+}
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

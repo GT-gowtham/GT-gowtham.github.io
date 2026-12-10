@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Own builds — Gowtham S</title>
+<meta name="description" content="Apps Gowtham S built on his own: SoundShare for Windows and Airwave Companion for Android.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#07080c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+<style>
+/* hero */
+.bh{position:relative;min-height:86svh;display:grid;place-items:center;text-align:center;padding:130px var(--pad) 70px;overflow:hidden}
+#wcan{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85}
+.bh h1{font-size:clamp(44px,9vw,170px);font-weight:800;letter-spacing:-.045em;line-height:.92;max-width:14ch;margin:auto}
+.bh .lead{margin:28px auto 36px}
+.jump{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:8px;font:500 14px "JetBrains Mono";color:var(--mute);text-decoration:none;margin-bottom:26px}
+.back:hover{color:var(--ink)}
+
+/* showcase layout */
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.show.flip .txt{order:2}
+.num{font:800 clamp(80px,12vw,170px)/.8 "Bricolage Grotesque";letter-spacing:-.05em;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 85%);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:-.12em}
+.txt h2{font-size:clamp(40px,5.4vw,96px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.txt .lead{margin:0 0 24px}
+.feat{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.feat li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--line);transition:border-color .3s,background .3s,translate .35s var(--ease)}
+.feat li:hover{border-color:rgba(94,231,255,.4);background:rgba(94,231,255,.04);translate:6px 0}
+.feat li>i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:16px;background:rgba(139,123,255,.14);color:#c4bbff}
+.feat b{display:block;font:600 16px Inter}.feat span{color:var(--mute);font-size:14.5px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.note{font-size:13.5px;color:var(--mute);margin-top:18px;max-width:58ch}
+.stage{position:relative;display:grid;place-items:center;padding:20px 0}
+.stage::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--halo),transparent 65%);filter:blur(30px);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.12;opacity:.7}}
+.cap{position:absolute;bottom:-14px;left:50%;translate:-50% 0;font:500 12px "JetBrains Mono";color:var(--mute);white-space:nowrap}
+@media(max-width:960px){.show{grid-template-columns:1fr}.show.flip .txt{order:0}.stage{padding-bottom:30px}}
+@media(max-width:560px){.acts .btn{flex:1;justify-content:center}.feat li{padding:12px}}
+
+/* SoundShare window */
+.win{--wb:#12172e;--wp:#1a2147;--wa:#7b6cf6;--wt:#e9e7ff;--wm:#8b93b7;position:relative;width:100%;border-radius:14px;background:var(--wb);border:1px solid #2a3260;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03);overflow:hidden;color:var(--wt);font:13px Inter}
+.wbar{display:flex;align-items:center;gap:9px;padding:9px 12px;background:#0e1226;border-bottom:1px solid #232b55;font-size:12.5px;color:var(--wm)}
+.wic{width:16px;height:16px;border-radius:4px;background:conic-gradient(from 210deg,#7b6cf6,#60a5fa,#7b6cf6)}
+.wctl{margin-left:auto;display:flex;gap:18px;font-style:normal}.wctl i{font-style:normal}
+.wbody{display:grid;grid-template-columns:132px minmax(0,1fr)}
+.wside{padding:12px 8px;border-right:1px solid #232b55;display:grid;align-content:start;gap:3px}
+.wside span{padding:8px 10px;border-radius:8px;color:var(--wm);font-size:12.5px;white-space:nowrap}
+.wside span.on{background:#2f2f7a;color:#fff}
+.wmain{padding:14px;display:grid;gap:10px}
+.whead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.whead small{display:block;font:600 10px "JetBrains Mono";letter-spacing:.14em;color:var(--wm)}.whead b{font:700 19px "Bricolage Grotesque"}
+.son{font:700 10.5px "JetBrains Mono";letter-spacing:.08em;padding:5px 10px;border-radius:999px;background:rgba(34,197,94,.14);color:#4ade80;display:flex;align-items:center;gap:6px}
+.son::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:ping 1.6s infinite;box-shadow:0 0 0 0 currentColor}
+.flow{width:100%;height:auto;display:block;background:rgba(0,0,0,.18);border-radius:10px;border:1px solid #232b55}
+.dev{background:var(--wp);border:1px solid #2b3466;border-radius:12px;padding:11px 12px;display:grid;gap:9px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dtop b{font-size:13.5px;display:flex;align-items:center;gap:8px}
+.dtop b::before{content:"🎧";font-size:13px}
+.tag{font:600 10px "JetBrains Mono";padding:3px 8px;border-radius:999px;background:#262f55;color:#b9bfe6}
+.tag.a{background:rgba(123,108,246,.22);color:#c4bbff}
+.row{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--wm)}
+.row>span:first-child{width:58px;flex:none}
+.trk{position:relative;flex:1;height:6px;border-radius:4px;background:#2b3466}
+.trk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#7b6cf6,#60a5fa);width:var(--v);transition:width .8s var(--ease)}
+.trk i::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.vu{display:flex;gap:2px;align-items:flex-end;height:16px;flex:1}
+.vu i{flex:1;border-radius:2px;background:#2b3466;height:100%;transition:background .08s}
+.vu i.l{background:#7b6cf6}.vu i.l.h{background:#f87171}.vu i.l.m{background:#60a5fa}
+.ears{display:flex;background:#141a38;border-radius:8px;padding:2px;position:relative;flex:1}
+.ears span{position:relative;z-index:1;flex:1;text-align:center;padding:4px 0;font:600 11px Inter;color:var(--wm);transition:color .3s}
+.ears span.on{color:#fff}
+.ears em{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/3);border-radius:6px;background:#7b6cf6;transition:transform .45s var(--ease)}
+.ms{font:600 11px "JetBrains Mono";color:#e9e7ff;width:48px;text-align:right}
+@media(max-width:560px){.wbody{grid-template-columns:1fr}.wside{display:flex;border-right:0;border-bottom:1px solid #232b55;overflow-x:auto}}
+
+/* Airwave phone */
+.phone{position:relative;flex:none;width:300px;height:620px;border-radius:48px;padding:11px;background:linear-gradient(145deg,#2a2d36,#0c0d11);box-shadow:0 60px 110px -40px rgba(0,0,0,.95),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#000;z-index:5}
+.scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#07080c;color:#f1f3f7;font:13px Inter}
+.blobs i{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(50px);opacity:.75;animation:blob 14s ease-in-out infinite alternate}
+.blobs i:nth-child(1){background:#1c3d7a;left:-80px;top:-40px}
+.blobs i:nth-child(2){background:#4b2366;right:-90px;top:160px;animation-delay:-4s}
+.blobs i:nth-child(3){background:#0f4b52;left:-60px;bottom:40px;animation-delay:-8s}
+.blobs i:nth-child(4){background:#5a2a1a;right:-70px;bottom:-60px;animation-delay:-11s}
+@keyframes blob{50%{transform:translate(50px,40px) scale(1.15)}100%{transform:translate(-30px,60px) scale(.9)}}
+.sbar{position:relative;display:flex;justify-content:space-between;padding:16px 26px 0;font:600 12px Inter}
+.ahd{position:relative;display:flex;justify-content:space-between;align-items:center;padding:22px 20px 8px}
+.ahd b{font:700 22px "Bricolage Grotesque"}.ahd span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.gl{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(18px) saturate(1.6);border-radius:22px}
+.pages{position:absolute;left:0;right:0;top:104px;bottom:86px;overflow:hidden}
+.ptrack{display:flex;height:100%;transition:transform .7s var(--ease)}
+.pg{flex:0 0 100%;padding:4px 16px;display:grid;gap:10px;align-content:start}
+.hcard{padding:16px;display:flex;align-items:center;gap:14px}
+.hcard svg.hp{width:64px;height:64px;flex:none}
+.hcard b{display:block;font:600 15px Inter}.hcard small{color:#4ade80;font-size:12px;display:flex;align-items:center;gap:6px}
+.hcard small::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bat{margin-left:auto;position:relative;width:54px;height:54px;flex:none}
+.bat svg{width:100%;height:100%;rotate:-90deg}
+.bat span{position:absolute;inset:0;display:grid;place-items:center;font:700 12px Inter}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{padding:12px 13px;border-radius:18px}
+.tile small{display:block;color:#a3abba;font-size:11px}.tile b{font:600 13.5px Inter}
+.tile .tg{float:right;width:30px;height:18px;border-radius:10px;background:#2f7bf5;position:relative;margin-top:-2px}
+.tile .tg::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.mini{padding:10px;display:flex;align-items:center;gap:11px;border-radius:20px}
+.art{width:44px;height:44px;border-radius:12px;flex:none;background:conic-gradient(from var(--a,0deg),#2f7bf5,#b06ab3,#ff7a59,#2f7bf5);animation:ring 8s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ring{to{--a:360deg}}
+.mini .mt{flex:1}.mini b{display:block;font:600 13px Inter}.mini small{color:#a3abba;font-size:11px}
+.pbar{height:3px;border-radius:2px;background:rgba(255,255,255,.15);margin-top:7px;overflow:hidden}.pbar i{display:block;height:100%;width:30%;background:#fff;animation:prog 14s linear infinite}
+@keyframes prog{from{width:5%}to{width:100%}}
+.pp{width:34px;height:34px;border-radius:50%;background:#fff;color:#07080c;display:grid;place-items:center;font-size:12px}
+.big-art{width:100%;aspect-ratio:1;border-radius:26px;background:conic-gradient(from var(--a,0deg),#1c3d7a,#4b2366,#5a2a1a,#0f4b52,#1c3d7a);animation:ring 12s linear infinite;display:grid;place-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.big-art svg{width:40%;opacity:.85}
+.np b{display:block;font:700 18px "Bricolage Grotesque"}.np small{color:#a3abba}
+.ctr{display:flex;justify-content:space-around;align-items:center;padding:6px 10px}
+.ctr span{font-size:18px}.ctr .pp{width:54px;height:54px;font-size:18px}
+.vol{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;font-size:12px}
+.vol .t{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.16);position:relative}
+.vol .t i{position:absolute;left:0;top:0;bottom:0;width:64%;border-radius:4px;background:#fff;animation:vol 6s ease-in-out infinite}
+@keyframes vol{50%{width:42%}}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets span{padding:6px 11px;border-radius:999px;font:600 11.5px Inter;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#c9cfda;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.presets span.on{background:#2f7bf5;border-color:#2f7bf5;color:#fff}
+.eq{padding:16px 12px 12px;display:flex;justify-content:space-between}
+.bnd{display:flex;flex-direction:column;align-items:center;gap:8px;font:600 10px "JetBrains Mono";color:#a3abba}
+.bnd .bt{position:relative;width:34px;height:170px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.bnd .bt i{position:absolute;left:0;right:0;bottom:0;height:var(--h,50%);background:linear-gradient(#5ea5ff,#2f7bf5);border-radius:0 0 13px 13px;transition:height .7s var(--ease)}
+.bnd .bt i::before{content:"";position:absolute;left:8px;right:8px;top:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.7)}
+.bnd em{font-style:normal;color:#fff;font-size:10.5px}
+.bb{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-radius:18px;font-weight:600}
+.tabbar{position:absolute;left:14px;right:14px;bottom:20px;height:58px;border-radius:30px;display:grid;grid-template-columns:repeat(3,1fr);padding:5px}
+.tabbar .tp{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:25px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:transform .6s var(--ease)}
+.tabbar button{position:relative;z-index:1;background:none;border:0;color:#a3abba;font:600 11.5px Inter;cursor:pointer;display:grid;place-items:center;gap:0;border-radius:25px;transition:color .3s}
+.tabbar button.on{color:#fff}
+.tabbar button svg{width:18px;height:18px;display:block;margin:auto}
+
+/* notes + CTA */
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.nt{padding:clamp(20px,2vw,32px)}.nt .k{font:600 12px "JetBrains Mono";color:var(--c3)}.nt b{display:block;font:700 21px "Bricolage Grotesque";margin:14px 0 8px}.nt span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.notes{grid-template-columns:1fr}}
+.end h2{font-size:clamp(40px,7vw,150px)}
+.end{text-align:center}.end h2{font-size:clamp(40px,7vw,104px);letter-spacing:-.04em}
+.end .acts{justify-content:center;margin-top:34px}
+
+/* light theme for this page (the app previews stay dark, like the real apps) */
+[data-theme=light] .feat li{background:rgba(255,255,255,.6)}
+[data-theme=light] .feat li>i{background:rgba(109,93,246,.12);color:#5b4be0}
+[data-theme=light] .num{background:linear-gradient(180deg,rgba(20,24,40,.14),transparent 85%);-webkit-background-clip:text;background-clip:text}
+[data-theme=light] .win{box-shadow:0 50px 100px -40px rgba(30,40,80,.55)}
+[data-theme=light] .phone{box-shadow:0 60px 110px -40px rgba(30,40,80,.6),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+<i id="prog"></i>
+
+<nav><a class="logo" href="index.html" aria-label="Gowtham S, home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ee7ff"/><stop offset=".5" stop-color="#8b7bff"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lgm)"/><g fill="none" stroke="#0a0b10" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M31.2 24.3A12 12 0 1 0 34 32H25"/><path pathLength="1" d="M39 20H55M47 20V44"/></g></svg><span>gowtham<b>.</b>dev</span></a>
+<div class="links"><span class="pill"></span><a href="index.html#about">About</a><a href="index.html#skills" class="x">Skills</a><a href="index.html#work" class="x">Experience</a><a href="index.html#projects">Projects</a><a href="builds.html" class="act" data-page aria-current="page">Own builds</a></div>
+<div class="hire"><button class="navcta" aria-expanded="false" aria-haspopup="true">Hire me <span class="cv">▾</span></button>
+<div class="hmenu" role="menu">
+<a href="assets/Gowtham_S_Resume.pdf" download="Gowtham_S_Resume.pdf" role="menuitem"><i>↓</i><span><b>Download resume</b><small>PDF · 2 pages</small></span></a>
+<hr>
+<a href="mailto:gtgowtham6@gmail.com" role="menuitem"><i>@</i><span><b>Email me</b><small>gtgowtham6@gmail.com</small></span></a>
+<a href="https://wa.me/917010862685" target="_blank" rel="noopener" role="menuitem"><i>✆</i><span><b>WhatsApp</b><small>+91 70108 62685</small></span></a>
+<a href="index.html#contact" role="menuitem"><i>→</i><span><b>All contact details</b><small>Jump to contact</small></span></a>
+</div></div></nav>
+
+<header class="bh">
+<canvas id="wcan" aria-hidden="true"></canvas>
+<div>
+  <a class="back rv" href="index.html">← back to portfolio</a><br>
+  <span class="eyebrow rv"><b>side</b> projects · own builds</span>
+  <h1 class="split">Apps I built for my own <span class="gt">headphones.</span></h1>
+  <p class="lead rv">Two audio apps I designed, built and released on my own: one for Windows, one for Android. Both are open source on GitHub.</p>
+  <div class="jump rv"><a class="btn p" href="#soundshare">SoundShare <span class="ar">↓</span></a><a class="btn" href="#airwave">Airwave Companion <span class="ar">↓</span></a></div>
+</div>
+</header>
+
+<!-- SoundShare -->
+<section id="soundshare" class="band"><div class="wrap show">
+<div class="txt">
+  <span class="num rv">01</span>
+  <span class="eyebrow rv"><b>Windows</b> desktop app</span>
+  <h2 class="split">SoundShare</h2>
+  <div class="meta rv"><span class="badge ok">v1.2.0 released</span><span class="badge">Windows 10 / 11</span><span class="badge">Open source</span></div>
+  <p class="lead rv">Play your PC's sound on <b style="color:var(--ink)">two (or more) Bluetooth headphones at the same time</b>. It copies everything Windows plays and sends it live to every other headphone you switch on.</p>
+  <ul class="feat">
+    <li class="rv"><i>🔊</i><div><b>Real volume</b><span>Each headphone's actual Windows volume and mute, kept in sync with the taskbar and headphone buttons.</span></div></li>
+    <li class="rv"><i>◐</i><div><b>Ears</b><span>Send a pair Left only, Right only, or Both, with the whole song mixed to one side.</span></div></li>
+    <li class="rv"><i>⏱</i><div><b>Latency offset</b><span>Line up a pair that's a little ahead, one slider per headphone.</span></div></li>
+    <li class="rv"><i>⇄</i><div><b>App routing</b><span>Send Spotify, Chrome or a game to its own headphones with its own volume.</span></div></li>
+  </ul>
+  <div class="tags rv" style="margin-bottom:26px"><span>Python 3</span><span>CustomTkinter</span><span>WASAPI loopback</span><span>pycaw / comtypes</span><span>NumPy</span><span>PyInstaller</span><span>Inno Setup</span><span>MSIX</span></div>
+  <div class="acts rv">
+    <a class="btn p" href="https://github.com/GT-gowtham/SoundShare" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+    <a class="btn" href="https://github.com/GT-gowtham/SoundShare/releases/latest" target="_blank" rel="noopener">Download installer <span class="ar">↓</span></a>
+  </div>
+</div>
+<div class="stage rv-s" style="--halo:rgba(123,108,246,.45)">
+  <div class="win" data-tilt="4" data-fit="380,560,1.35">
+    <div class="wbar"><span class="wic"></span>SoundShare<span class="wctl"><i>—</i><i>▢</i><i>✕</i></span></div>
+    <div class="wbody">
+      <div class="wside"><span class="on">Audio Outputs</span><span>App Routing</span><span>Settings</span><span>Tips</span></div>
+      <div class="wmain">
+        <div class="whead"><div><small>AUDIO SHARING</small><b>Listen Together</b></div><span class="son">SHARING ON</span></div>
+        <svg class="flow" viewBox="0 0 420 120" aria-label="PC sound flowing to two headphones">
+          <defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#7b6cf6"/></linearGradient></defs>
+          <g fill="none" stroke="#b9bfe6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="18" y="38" width="54" height="36" rx="4"/><path d="M38 82h14M45 74v8"/>
+          </g>
+          <text x="45" y="104" fill="#8b93b7" font-size="10" text-anchor="middle" font-family="JetBrains Mono">PC</text>
+          <path id="p1" d="M76 52 C190 52 250 30 346 30" fill="none" stroke="url(#fg)" stroke-width="2" stroke-dasharray="5 7" class="dash"/>
+          <path id="p2" d="M76 62 C190 62 250 90 346 90" fill="none" stroke="url(#fg)" stroke-width="2" stroke-dasharray="5 7" class="dash"/>
+          <g fill="#fff"><circle r="3.5"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle><circle r="3.5"><animateMotion dur="1.8s" begin="-.9s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+          <circle r="3.5"><animateMotion dur="1.8s" begin="-.45s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle><circle r="3.5"><animateMotion dur="1.8s" begin="-1.35s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle></g>
+          <g fill="none" stroke="#e9e7ff" stroke-width="2.2" stroke-linecap="round">
+            <path d="M356 38v-8a14 14 0 0 1 28 0v8"/><rect x="352" y="32" width="8" height="12" rx="3" fill="#7b6cf6" stroke="none"/><rect x="380" y="32" width="8" height="12" rx="3" fill="#7b6cf6" stroke="none"/>
+            <path d="M356 98v-8a14 14 0 0 1 28 0v8"/><rect x="352" y="92" width="8" height="12" rx="3" fill="#60a5fa" stroke="none"/><rect x="380" y="92" width="8" height="12" rx="3" fill="#60a5fa" stroke="none"/>
+          </g>
+          <text x="400" y="42" fill="#8b93b7" font-size="10" font-family="JetBrains Mono">A</text><text x="400" y="102" fill="#8b93b7" font-size="10" font-family="JetBrains Mono">B</text>
+        </svg>
+        <div class="dev"><div class="dtop"><b>Headphones A</b><span class="tag">Windows output · plays directly</span></div>
+          <div class="row"><span>Level</span><div class="vu" id="vuA"></div></div>
+          <div class="row"><span>Volume</span><div class="trk"><i style="--v:72%" id="volA"></i></div><span class="ms" id="volAt">72%</span></div></div>
+        <div class="dev"><div class="dtop"><b>Headphones B</b><span class="tag a">ACTIVE · Copying PC sound</span></div>
+          <div class="row"><span>Level</span><div class="vu" id="vuB"></div></div>
+          <div class="row"><span>Ears</span><div class="ears" id="ears"><em></em><span>Left</span><span class="on">Both</span><span>Right</span></div></div>
+          <div class="row"><span>Latency</span><div class="trk"><i style="--v:30%" id="lat"></i></div><span class="ms" id="latt">+40 ms</span></div></div>
+      </div>
+    </div>
+  </div>
+  <span class="cap">Animated preview of the app's main screen</span>
+</div>
+</div></section>
+
+<!-- Airwave -->
+<section id="airwave" class="band"><div class="wrap show flip">
+<div class="txt">
+  <span class="num rv">02</span>
+  <span class="eyebrow rv"><b>Android</b> companion app</span>
+  <h2 class="split">Airwave Companion</h2>
+  <div class="meta rv"><span class="badge ok">v1.4.0 released</span><span class="badge">Android 8.0+</span><span class="badge">Open source</span></div>
+  <p class="lead rv">An unofficial Android companion app for the <b style="color:var(--ink)">Noise Airwave Max XR</b> headphones, with a liquid glass design in light and dark themes.</p>
+  <ul class="feat">
+    <li class="rv"><i>🔋</i><div><b>My Device</b><span>Connection and battery, plus live tiles for spatial audio and the equalizer.</span></div></li>
+    <li class="rv"><i>▶</i><div><b>Playback &amp; Now Playing</b><span>Play/pause, skip, a volume slider that follows changes, and a mini player with artwork.</span></div></li>
+    <li class="rv"><i>🎚</i><div><b>Equalizer</b><span>System-wide, 6 presets plus a saved Custom curve, bass boost, runs in the background.</span></div></li>
+    <li class="rv"><i>✦</i><div><b>Connect pop-up</b><span>Headphone name, battery and the current song the moment they connect.</span></div></li>
+  </ul>
+  <div class="tags rv" style="margin-bottom:26px"><span>Kotlin</span><span>Jetpack Compose</span><span>Android audio effects</span><span>Bluetooth</span><span>Gradle</span></div>
+  <div class="acts rv">
+    <a class="btn p" href="https://github.com/GT-gowtham/Airwave-Companion" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+    <a class="btn" href="https://github.com/GT-gowtham/Airwave-Companion/releases/latest" target="_blank" rel="noopener">Download APK <span class="ar">↓</span></a>
+  </div>
+  <p class="note rv">Unofficial app, not affiliated with Noise. Noise cancelling is switched with the button on the headphones, because they don't report it to the phone.</p>
+</div>
+<div class="stage rv-s" style="--halo:rgba(47,123,245,.42)">
+  <div class="phone" data-tilt="6" data-fit="322,322,1.35" data-fit-h="650">
+    <div class="scr">
+      <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="sbar"><span>9:41</span><span>●●● 5G</span></div>
+      <div class="ahd"><b id="ptitle">My Device</b><span class="gl">⚙</span></div>
+      <div class="pages"><div class="ptrack" id="ptrack">
+        <div class="pg">
+          <div class="hcard gl">
+            <svg class="hp" viewBox="0 0 64 64" fill="none"><path d="M12 38V30a20 20 0 0 1 40 0v8" stroke="#e8ecf4" stroke-width="4" stroke-linecap="round"/><rect x="7" y="34" width="13" height="20" rx="6" fill="#2f7bf5"/><rect x="44" y="34" width="13" height="20" rx="6" fill="#2f7bf5"/><rect x="10" y="37" width="7" height="14" rx="3.5" fill="#5ea5ff"/><rect x="47" y="37" width="7" height="14" rx="3.5" fill="#5ea5ff"/></svg>
+            <div><b>Airwave Max XR</b><small>Connected</small></div>
+            <div class="bat"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" stroke="rgba(255,255,255,.14)" stroke-width="5" fill="none"/><circle id="batc" cx="27" cy="27" r="23" stroke="#1fa463" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" style="transition:stroke-dashoffset 1.6s var(--ease)"/></svg><span id="batt">0%</span></div>
+          </div>
+          <div class="tiles">
+            <div class="tile gl"><small>Spatial audio</small><b>On</b><span class="tg"></span></div>
+            <div class="tile gl"><small>Equalizer</small><b id="eqname">Bass Boost</b></div>
+            <div class="tile gl"><small>Noise cancelling</small><b>Use button</b></div>
+            <div class="tile gl"><small>Volume</small><b>64%</b></div>
+          </div>
+          <div class="mini gl"><div class="art"></div><div class="mt"><b>Now playing</b><small>Your music app</small><div class="pbar"><i></i></div></div><span class="pp">❚❚</span></div>
+        </div>
+        <div class="pg">
+          <div class="big-art"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 18V5l12-2v13" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div class="np"><b>Now playing</b><small>Song, artist and artwork from your player</small><div class="pbar"><i></i></div></div>
+          <div class="ctr gl"><span>⏮</span><span class="pp">❚❚</span><span>⏭</span></div>
+          <div class="vol gl">🔈<div class="t"><i></i></div>🔊</div>
+        </div>
+        <div class="pg">
+          <div class="presets" id="presets"></div>
+          <div class="eq gl" id="eq"></div>
+          <div class="bb gl">Bass boost <span class="tg" style="width:30px;height:18px;border-radius:10px;background:#2f7bf5;position:relative;display:inline-block"></span></div>
+        </div>
+      </div></div>
+      <div class="tabbar gl" role="tablist"><span class="tp" id="tp"></span>
+        <button class="on" data-i="0" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg>Device</button>
+        <button data-i="1" role="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Playback</button>
+        <button data-i="2" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2" fill="currentColor"/><circle cx="12" cy="8" r="2" fill="currentColor"/><circle cx="18" cy="15" r="2" fill="currentColor"/></svg>Sound</button>
+      </div>
+    </div>
+  </div>
+  <span class="cap">Animated preview · tap the tabs and presets</span>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<span class="eyebrow rv"><b>under</b> the hood</span><h2 class="split">What went into them</h2>
+<div class="notes">
+<div class="nt g rv"><span class="k">SoundShare</span><b>Live audio capture</b><span>Captures the default output with Windows WASAPI loopback and streams it to each extra device with its own latency offset.</span></div>
+<div class="nt g rv"><span class="k">SoundShare</span><b>Proper Windows release</b><span>Installer with uninstaller (Inno Setup), plus a Microsoft Store MSIX package from my own packing script.</span></div>
+<div class="nt g rv"><span class="k">Airwave</span><b>Tested at the Bluetooth level</b><span>Checked the headphones' traffic with a full Bluetooth HCI capture to see exactly what the phone can and can't control.</span></div>
+</div></div></section>
+
+<section class="band end"><div class="wrap">
+<h2 class="split">Like what you <span class="gt">hear?</span></h2>
+<p class="lead rv" style="margin:22px auto 0">Both apps are open source. Have a look at the code, or get in touch about a role.</p>
+<div class="acts rv"><a class="btn p" href="https://github.com/GT-gowtham" target="_blank" rel="noopener">GitHub profile <span class="ar">→</span></a><a class="btn" href="assets/Gowtham_S_Resume.pdf" download="Gowtham_S_Resume.pdf">Download resume <span class="ar">↓</span></a><a class="btn" href="index.html#contact">Contact me <span class="ar">→</span></a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Gowtham S · Thoothukudi, India</span><span><a href="index.html">← Back to portfolio</a></span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const seen=new Set();const vis=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)),{threshold:.1});
+
+// hero sound-wave canvas
+const cv=$("#wcan"),cx=cv.getContext("2d");vis.observe(cv);
+const size=()=>{cv.width=cv.offsetWidth*devicePixelRatio;cv.height=cv.offsetHeight*devicePixelRatio};size();addEventListener("resize",size);
+const cols=["94,231,255","139,123,255","255,122,89"];
+const waves=t=>{if(seen.has(cv)||!t){const w=cv.width,h=cv.height;cx.clearRect(0,0,w,h);
+ for(let k=0;k<5;k++){cx.beginPath();for(let x=0;x<=w;x+=6){const env=Math.sin(x/w*Math.PI);const y=h*.62+Math.sin(x*.004/devicePixelRatio+t*.0011*(1+k*.25)+k*1.3)*h*.09*env*(1+k*.18)+Math.sin(x*.011/devicePixelRatio-t*.002)*h*.02*env;x?cx.lineTo(x,y):cx.moveTo(x,y)}
+ cx.strokeStyle=`rgba(${cols[k%3]},${.55-k*.08})`;cx.lineWidth=(2-k*.25)*devicePixelRatio;cx.stroke()}}
+ if(!still)requestAnimationFrame(waves)};waves(0);
+
+// SoundShare: level meters, ears, latency
+const mk=el=>{el.innerHTML="<i></i>".repeat(20);return[...el.children]};
+const vuA=mk($("#vuA")),vuB=mk($("#vuB"));let lvA=.5,lvB=.5;const win=$(".win");vis.observe(win);
+const meter=(bars,l)=>{const n=Math.round(l*bars.length);bars.forEach((b,i)=>{b.className=i<n?("l"+(i>16?" h":i>11?" m":"")):""})};
+if(!still)setInterval(()=>{if(!seen.has(win))return;const beat=Math.random();lvA+=((.35+beat*.6)-lvA)*.5;lvB+=((.3+Math.random()*.6)-lvB)*.5;meter(vuA,lvA);meter(vuB,lvB*($("#ears").dataset.k==="1"?1:.85))},90);else{meter(vuA,.6);meter(vuB,.55)}
+const ears=$("#ears"),es=[...ears.querySelectorAll("span")],em=ears.querySelector("em");let ek=1;
+const setEar=k=>{ek=k;ears.dataset.k=k;es.forEach((s,i)=>s.classList.toggle("on",i===k));em.style.transform=`translateX(${k*100}%)`};setEar(1);
+const lat=[[30,"+40 ms"],[18,"+20 ms"],[42,"+60 ms"],[30,"+40 ms"]];let li=0,eo=0;
+if(!still)setInterval(()=>{if(!seen.has(win))return;eo=(eo+1)%4;setEar([1,0,1,2][eo]);li=(li+1)%lat.length;$("#lat").style.setProperty("--v",lat[li][0]+"%");$("#latt").textContent=lat[li][1];
+ const v=60+Math.round(Math.random()*30);$("#volA").style.setProperty("--v",v+"%");$("#volAt").textContent=v+"%"},2600);
+
+// Airwave: tabs, battery, EQ presets
+const titles=["My Device","Playback","Sound"],tabs=$$(".tabbar button");let page=0,auto=true;const phone=$(".phone");vis.observe(phone);
+const go=i=>{page=i;$("#ptrack").style.transform=`translateX(${-i*100}%)`;$("#tp").style.transform=`translateX(${i*100}%)`;tabs.forEach((b,k)=>b.classList.toggle("on",k===i));$("#ptitle").textContent=titles[i]};
+tabs.forEach(b=>b.addEventListener("click",()=>{auto=false;go(+b.dataset.i)}));
+const P={"Balanced":[0,0,0,0,0],"Bass Boost":[8,5,0,0,1],"Vocal":[-2,0,4,5,2],"Rock":[5,3,-1,3,5],"Pop":[-1,2,5,2,-1],"Movie":[4,1,2,4,3]};
+const names=Object.keys(P),hz=["60","230","910","3.6k","14k"];
+$("#presets").innerHTML=names.map(n=>`<span>${n}</span>`).join("");
+$("#eq").innerHTML=hz.map(h=>`<div class="bnd"><em>0</em><div class="bt"><i></i></div>${h}</div>`).join("");
+const bands=$$("#eq .bnd");let pi=1;
+const setP=i=>{pi=i;$$("#presets span").forEach((s,k)=>s.classList.toggle("on",k===i));P[names[i]].forEach((v,k)=>{bands[k].querySelector("i").style.setProperty("--h",(50+v*3.4)+"%");bands[k].querySelector("em").textContent=(v>0?"+":"")+v});$("#eqname").textContent=names[i]};
+setP(1);$$("#presets span").forEach((s,k)=>s.addEventListener("click",()=>{auto=false;setP(k)}));
+let shownBat=false;
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!shownBat){shownBat=true;$("#batc").style.strokeDashoffset=144.5*(1-.82);const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600);$("#batt").textContent=Math.round(82*(1-Math.pow(1-k,3)))+"%";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}),{threshold:.3}).observe(phone);
+let tick=0;
+if(!still)setInterval(()=>{if(!auto||!seen.has(phone))return;tick++;if(page===2){setP((pi+1)%names.length);if(tick%7===0)go(0)}else if(tick%3===0)go(page+1)},1500);
+}
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
