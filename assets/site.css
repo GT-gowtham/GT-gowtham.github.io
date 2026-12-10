@@ -180,13 +180,12 @@ button.navcta{border:0;cursor:pointer;display:inline-flex;align-items:center;gap
 [data-theme=light] .loader{background:var(--bg)}
 @media(max-width:860px){.hire{display:none}}
 
-/* GT logo mark */
+/* GT logo mark (from Gowtham's logo, tinted per theme) */
 .logo{display:inline-flex;align-items:center;gap:10px}
-.mark{width:32px;height:32px;flex:none;border-radius:10px;box-shadow:0 6px 18px -6px rgba(139,123,255,.7);transition:rotate .5s var(--ease),scale .5s var(--ease)}
-.mark path{stroke-dasharray:1;animation:draw 1.3s var(--ease) .4s both}
-.mark path+path{animation-delay:.75s}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.logo:hover .mark{rotate:-10deg;scale:1.08}
+.mark{--mc:#22e2f0;width:46px;height:25px;flex:none;background:var(--mc);-webkit-mask:url(gt-mark.png) center/contain no-repeat;mask:url(gt-mark.png) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(34,226,240,.55));transition:transform .5s var(--ease),filter .4s;animation:markin 1s var(--ease) .2s both}
+@keyframes markin{from{opacity:0;transform:translateX(-8px) skewX(-12deg)}}
+.logo:hover .mark{transform:skewX(-8deg) scale(1.06);filter:drop-shadow(0 0 12px rgba(34,226,240,.9))}
+[data-theme=light] .mark{--mc:#0a8fa6;filter:none}
 nav{padding-left:8px}
 @media(max-width:860px){nav{padding-left:8px}}
 @media(max-width:380px){.logo span{display:none}}

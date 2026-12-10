@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gowtham S — Full Stack Developer</title>
 <meta name="description" content="Gowtham S — Full Stack Developer from Thoothukudi, India. React, React Native, Angular, Laravel and MySQL, plus my own Windows and Android audio apps.">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#07080c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,8 +43,8 @@
 .sugg button{font:600 13px "JetBrains Mono";padding:6px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--line2);color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s,translate .25s var(--ease)}
 .sugg button:hover{background:var(--glass2);border-color:var(--c1);translate:0 -2px}
 
-.pcard{padding:clamp(16px,1.6vw,24px);display:flex;flex-direction:column;gap:14px}
-.ph{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3b4a85,#161b2e 72%);isolation:isolate}
+.pcard{padding:clamp(14px,1.3vw,20px);display:flex;flex-direction:column;gap:14px}
+.ph{position:relative;aspect-ratio:1/.92;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3b4a85,#161b2e 72%);isolation:isolate}
 .ph::before{content:"";position:absolute;inset:-30%;background:conic-gradient(#1c3d7a,#4b2366,#b3462f 40%,#0f4b52,#1c3d7a);filter:blur(36px);opacity:.55;z-index:-1;animation:spin 16s linear infinite}
 @keyframes spin{to{rotate:360deg}}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:scale .8s var(--ease)}
@@ -60,8 +60,35 @@
 .pbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
 .pbtn .btn{min-height:46px;padding:0 14px;justify-content:center;font-size:14px}
 @media(max-width:1000px){.hx-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
-@media(max-width:860px){.hx{padding-top:96px;min-height:0}.hx-grid{grid-template-columns:1fr;gap:28px}.pcard{order:-1;display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;row-gap:12px;align-items:center}.ph{grid-row:span 2;border-radius:18px}.pi,.pbtn{grid-column:1/-1}.ph .st{display:none}.term{flex:none;min-height:0}.tbody{flex:none;height:340px}}
+@media(max-width:860px){.hx{padding-top:96px;min-height:0}.hx-grid{grid-template-columns:1fr;gap:28px}.pcard{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;row-gap:12px;align-items:center}.ph{grid-row:span 2;border-radius:18px}.pi,.pbtn{grid-column:1/-1}.ph .st{display:none}.term{flex:none;min-height:0}.tbody{flex:none;height:340px}}
 @media(max-width:480px){.pcard{grid-template-columns:88px minmax(0,1fr)}.tbody{padding:14px;height:320px}.tbar span{margin-right:0;font-size:11.5px}.hi{font-size:12.5px}}
+
+/* profile card: glowing frame, floating chips */
+.pc-wrap{position:relative;display:flex;min-width:0;--grid:rgba(255,255,255,.05)}
+.pc-wrap::before{content:"";position:absolute;inset:-48px -40px;z-index:-1;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:34px 34px;-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);pointer-events:none}
+.pc-frame{flex:1;display:flex;padding:12px;border-radius:30px;border:1.5px solid transparent;background:linear-gradient(rgba(12,15,24,.6),rgba(12,15,24,.6)) padding-box,linear-gradient(165deg,#22e2f0,#5ea5ff 40%,#a78bfa 72%,#c084fc) border-box;box-shadow:-22px 0 60px -26px rgba(34,226,240,.55),22px 0 60px -26px rgba(167,139,250,.6);animation:fglow 5s ease-in-out infinite}
+@keyframes fglow{50%{box-shadow:-26px 0 80px -22px rgba(34,226,240,.75),26px 0 80px -22px rgba(167,139,250,.8)}}
+.pcard{flex:1;min-width:0;border-radius:20px;background:linear-gradient(180deg,rgba(36,40,58,.92),rgba(20,23,35,.95));border:1px solid rgba(255,255,255,.08);color:#eef1f7;--mute:#9aa3b5}
+.pcard .pnm{color:#fff}.pcard .prl{color:#22e2f0;font-family:Inter;font-weight:600;font-size:15px}
+.pcard .pi b{color:#fff}.pcard .pi svg{color:#cfd5e0}
+.pbtn .btn:not(.p){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+.pbtn .btn.p{background:linear-gradient(100deg,#22e2f0,#a78bfa);color:#0a0b10}
+.pf{position:absolute;z-index:3;background:rgba(22,26,40,.85);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);border-radius:14px;padding:10px 14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);white-space:nowrap;color:#eef1f7;animation:pbob 6s ease-in-out infinite}
+@keyframes pbob{50%{transform:translateY(-8px)}}
+.pf b{display:block;font:800 22px/1.05 "Bricolage Grotesque";letter-spacing:-.02em}.pf small{color:#9aa3b5;font-size:12px}
+.pf-apps{top:5%;right:-8%;display:flex;gap:16px;align-items:flex-start}.pf-apps svg{width:20px;height:20px;color:#b69cff}
+.pf-stack{top:56%;right:-11%;display:flex;align-items:center;gap:8px;font:600 13px Inter;border-color:rgba(34,226,240,.5);box-shadow:0 0 22px -6px rgba(34,226,240,.6);animation-delay:-2s;overflow:visible}
+.pf-stack .mon{width:16px;height:16px;color:#22e2f0}
+.circ{position:absolute;left:-34px;top:-22px;pointer-events:none;overflow:visible}
+.circ path{fill:none;stroke:#22e2f0;stroke-width:1.5;opacity:.8;stroke-dasharray:4 5;animation:dashm 1.6s linear infinite}
+.circ circle{fill:#0b0e15;stroke:#22e2f0;stroke-width:1.5}
+@keyframes dashm{to{stroke-dashoffset:-18}}
+.pf-exp{left:-7%;bottom:-3%;animation-delay:-4s}
+.pf-spark{position:absolute;right:-7%;bottom:3%;font-size:28px;color:rgba(255,255,255,.3);animation:twk 3.5s ease-in-out infinite}
+@keyframes twk{50%{opacity:.35;transform:scale(.8) rotate(20deg)}}
+[data-theme=light] .pc-wrap{--grid:rgba(20,24,40,.07)}
+[data-theme=light] .pc-frame{background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) padding-box,linear-gradient(165deg,#0ec5d6,#5ea5ff 40%,#8b7bff 72%,#b77cf5) border-box}
+@media(max-width:860px){.pc-wrap{order:-1}.pc-frame{padding:8px;border-radius:24px}.pf,.pf-spark{display:none}}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 var(--pad);max-width:calc(var(--max) + 2*var(--pad));margin:clamp(24px,4vw,60px) auto 0}
@@ -181,7 +208,7 @@
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
 <i id="prog"></i>
 
-<nav><a class="logo" href="#top" aria-label="Gowtham S, home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ee7ff"/><stop offset=".5" stop-color="#8b7bff"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lgm)"/><g fill="none" stroke="#0a0b10" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M31.2 24.3A12 12 0 1 0 34 32H25"/><path pathLength="1" d="M39 20H55M47 20V44"/></g></svg><span>gowtham<b>.</b>dev</span></a>
+<nav><a class="logo" href="#top" aria-label="Gowtham S, home"><span class="mark" aria-hidden="true"></span><span>gowtham<b>.</b>dev</span></a>
 <div class="links"><span class="pill"></span><a href="#about">About</a><a href="#skills" class="x">Skills</a><a href="#work" class="x">Experience</a><a href="#projects">Projects</a><a href="builds.html" class="new">Own builds</a></div>
 <div class="hire"><button class="navcta" aria-expanded="false" aria-haspopup="true">Hire me <span class="cv">▾</span></button>
 <div class="hmenu" role="menu">
@@ -203,16 +230,24 @@
   </div>
   <div class="sugg rv">Try: <button data-cmd="help">help</button><button data-cmd="projects">projects</button><button data-cmd="builds">builds</button><button data-cmd="resume">resume</button><button data-cmd="contact">contact</button></div>
 </div>
-<aside class="pcard g rv-s" data-tilt="4">
+<div class="pc-wrap rv-s" data-tilt="4">
+  <div class="pc-frame">
+  <aside class="pcard">
   <div class="ph"><img src="me-face.webp" alt="Portrait of Gowtham S" width="440" height="440"><span class="st"><span class="live"></span>Open to work</span></div>
-  <div><div class="pnm">Gowtham S</div><div class="prl">Full Stack Developer</div></div>
+  <div><div class="pnm">Gowtham S</div><div class="prl">Senior Full Stack Developer</div></div>
   <ul class="pi">
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Thoothukudi, India</b> · <span id="clock">--:--</span> IST</span></li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg><span>Senior Full Stack Dev, <b>Eson Infotech</b></span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>2.5+ years</b> · 8+ apps shipped</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b>2.5+ Years Exp</b> · 8+ Apps Shipped</span></li>
   </ul>
   <div class="pbtn"><a class="btn p" href="#projects">My work <span class="ar">→</span></a><a class="btn" href="assets/Gowtham_S_Resume.pdf" download="Gowtham_S_Resume.pdf">Resume <span class="ar">↓</span></a></div>
 </aside>
+  </div>
+  <div class="pf pf-apps"><div><b>+<span data-n="8">0</span></b><small>Apps Shipped</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+  <div class="pf pf-stack"><svg class="circ" width="236" height="84" viewBox="0 0 236 84" aria-hidden="true"><path d="M4 76H22L36 62"/><path d="M196 22V10H228"/><circle cx="4" cy="76" r="3.5"/><circle cx="228" cy="10" r="3.5"/></svg><svg class="mon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Web · Mobile · Desktop</div>
+  <div class="pf pf-exp"><b>2.5+ Yrs</b><small>Experience</small></div>
+  <span class="pf-spark" aria-hidden="true">✦</span>
+</div>
 </div>
 </header>
 
