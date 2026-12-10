@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#07080c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261210b">
 <script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
 <style>
 /* hero */
@@ -365,6 +365,6 @@ let tick=0;
 if(!still)setInterval(()=>{if(!auto||!seen.has(phone))return;tick++;if(page===2){setP((pi+1)%names.length);if(tick%7===0)go(0)}else if(tick%3===0)go(page+1)},1500);
 }
 </script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261210b"></script>
 </body>
 </html>
