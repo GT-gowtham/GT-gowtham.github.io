@@ -86,7 +86,7 @@ if (fine && !still) $$("[data-tilt]").forEach(c => {
     const m = document.createElement("div"); m.className = "mm";
     const items = [...$$(".links a", n)].map(a => [a.getAttribute("href"), a.textContent, ""]);
     const contact = ($(".hmenu a:last-child", n) || {}).getAttribute?.("href") || "#contact";
-    items.push(["assets/Gowtham_S_Resume.pdf", "Resume ↓", ' download="Gowtham_S_Resume.pdf"'], [contact, "Hire me", ""]);
+    items.push(["assets/Gowtham_S_Resume.pdf?v=2", "Resume ↓", ' download="Gowtham_S_Resume.pdf?v=2"'], [contact, "Hire me", ""]);
     m.innerHTML = items.map(([h, t, x], i) => `<a href="${h}"${x} style="transition-delay:${120 + i * 60}ms"><small>0${i + 1}</small>${t}</a>`).join("") +
       `<div class="mmf">gtgowtham6@gmail.com · +91 70108 62685</div>`;
     document.body.append(m);
